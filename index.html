@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hồ sơ NƠXH Đông Anh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,6 +242,7 @@
     <div class="track"><span id="fill"></span></div>
     <div id="sync">Tự lưu trên thiết bị này</div>
     <div class="bar-btns">
+      <button type="button" data-act="sync">Đồng bộ</button>
       <button type="button" id="btn-print">In / PDF</button>
       <button type="button" id="btn-reset">Xoá tick</button>
     </div>
@@ -592,6 +595,7 @@
   </footer>
 </div>
 
+<script src="sync.js"></script>
 <script>
 (function(){
   "use strict";
@@ -657,20 +661,26 @@
   }
   render();
 
-  /* ---- persistence: local first, then cross-device via db ---- */
-  var ref = null, timer = null, chain = Promise.resolve(), applying = false;
+  /* ---- persistence: this browser first, other devices through sync.js ---- */
+  var sync = window.NoxhSync ? window.NoxhSync.attach({
+    file: 'ho-so-dong-anh.json',
+    sections: ['checked', 'profile'],
+    statusEl: elSync,
+    idleText: 'Tự lưu trên thiết bị này',
+    getState: function(){ return state; },
+    applyState: function(s){
+      state.checked = s.checked;
+      state.profile = s.profile;
+      state.updatedAt = s.updatedAt;
+      writeLocal();
+      render();
+    }
+  }) : null;
 
   function save(){
     state.updatedAt = Date.now();
     writeLocal();
-    if(!ref) return;
-    clearTimeout(timer);
-    timer = setTimeout(function(){
-      var body = { v:1, checked:state.checked, profile:state.profile, updatedAt:state.updatedAt };
-      chain = chain.then(function(){ return ref.set(body); }).catch(function(err){
-        if(err && err.code === 'invalid_argument'){ ref = null; elSync.textContent = 'Đang lưu trên thiết bị này'; }
-      });
-    }, 700);
+    if(sync) sync.changed();
   }
 
   boxes.forEach(function(box){
@@ -690,7 +700,8 @@
 
   document.getElementById('btn-print').addEventListener('click', function(){ window.print(); });
   document.getElementById('btn-reset').addEventListener('click', function(){
-    if(!window.confirm('Xoá toàn bộ tick đã đánh?')) return;
+    var everywhere = sync && sync.on() ? '\n\nĐang bật đồng bộ nên các thiết bị khác cũng bị xoá.' : '';
+    if(!window.confirm('Xoá toàn bộ tick đã đánh?' + everywhere)) return;
     state.checked = {};
     render(); save();
   });

@@ -84,7 +84,7 @@
   #sync{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
   .tools{display:none;flex-wrap:wrap;gap:8px;margin-bottom:20px}
   @media (max-width:560px){
-    .bar-btns{display:none}
+    .bar-btns > button:not([data-act="sync"]){display:none}
     .tools{display:flex}
   }
 
@@ -281,6 +281,7 @@
     <div class="track"><span id="fill"></span></div>
     <div id="sync" role="status">Tự lưu trên trình duyệt này</div>
     <div class="bar-btns">
+      <button type="button" data-act="sync">Đồng bộ</button>
       <button type="button" data-act="export">Sao lưu</button>
       <button type="button" data-act="import">Khôi phục</button>
       <button type="button" data-act="print">In / PDF</button>
@@ -823,7 +824,7 @@
       <button type="button" data-act="reset">Xoá dữ liệu</button>
     </div>
     <p class="printonly" style="margin-bottom:10px">Kế hoạch nộp hồ sơ nhà ở xã hội Tuân Lề, xã Phúc Thịnh. Cập nhật 08/12/2026.</p>
-    <p>Trang này là kế hoạch tự chuẩn bị, không thay thế thông báo của chủ đầu tư hay hướng dẫn của cơ quan nhà nước. Dữ liệu bạn nhập chỉ lưu trong trình duyệt này, gắn với vị trí của tệp; dùng "Sao lưu" trước khi đổi máy, đổi trình duyệt hoặc di chuyển tệp. Danh mục giấy tờ chung: <a href="index.html">index.html</a>.</p>
+    <p>Trang này là kế hoạch tự chuẩn bị, không thay thế thông báo của chủ đầu tư hay hướng dẫn của cơ quan nhà nước. Dữ liệu bạn nhập lưu trong trình duyệt này. Bấm "Đồng bộ" để dùng chung giữa điện thoại và máy tính qua một repo GitHub riêng tư của bạn, hoặc dùng "Sao lưu" và "Khôi phục" để chuyển bằng tệp. Danh mục giấy tờ chung: <a href="index.html">index.html</a>.</p>
     <div class="src">
       Nguồn ·
       <a href="https://hnasa.com.vn/cong-bo-cong-khai-ke-hoach-tiep-nhan-ho-so-dang-ky-mua-thue-thue-mua-nha-o-xa-hoi-thuoc-du-an-dau-tu-xay-dung-khu-noxh-thuoc-du-an-dtxd-htkt-khu-dau-gia-quyen-su-dung-dat-thon-tuan-le-xa-phuc-thinh.html">HNASA — kế hoạch tiếp nhận hồ sơ đợt 1</a> ·
@@ -840,6 +841,7 @@
   </footer>
 </div>
 
+<script src="sync.js"></script>
 <script>
 (function(){
   "use strict";
@@ -871,8 +873,10 @@
     try{ var raw = localStorage.getItem(LS); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
   }
   function two(n){ return (n < 10 ? '0' : '') + n; }
+  var sync = null;
   function showSaved(ok){
     if(!ok){ elSync.textContent = 'Không lưu được trên trình duyệt này'; return; }
+    if(sync && sync.on()) return;   /* the status line shows sync progress instead */
     var d = new Date(state.updatedAt || Date.now());
     elSync.textContent = 'Đã lưu ' + two(d.getHours()) + ':' + two(d.getMinutes());
   }
@@ -880,6 +884,7 @@
     state.updatedAt = Date.now();
     try{ localStorage.setItem(LS, JSON.stringify(state)); showSaved(true); }
     catch(e){ showSaved(false); }
+    if(sync) sync.changed();
   }
   var timer = null;
   function saveSoon(){ clearTimeout(timer); timer = setTimeout(save, 400); }
@@ -990,16 +995,18 @@
   function fillFields(){
     items.forEach(function(item){
       var v = state.notes[item._box.id] || '';
-      item._ta.value = v;
+      if(item._ta.value !== v) item._ta.value = v;   /* rewriting the same text would move the caret */
       item._mirror.textContent = v.trim();
-      if(item._btn){
+      if(item._btn && document.activeElement !== item._ta){
         item._ta.hidden = !v;
         item._btn.setAttribute('aria-expanded', v ? 'true' : 'false');
       }
       if(!item._ta.hidden) grow(item._ta);
     });
-    incH.value = state.income.h != null ? state.income.h : '';
-    incW.value = state.income.w != null ? state.income.w : '';
+    var h = state.income.h != null ? String(state.income.h) : '';
+    var w = state.income.w != null ? String(state.income.w) : '';
+    if(incH.value !== h) incH.value = h;
+    if(incW.value !== w) incW.value = w;
     renderIncome();
   }
 
@@ -1046,7 +1053,8 @@
   onAct('print', function(){ window.print(); });
 
   onAct('reset', function(){
-    if(!window.confirm('Xoá toàn bộ tick, ghi chú và số đã nhập trên trang này?')) return;
+    var everywhere = sync && sync.on() ? '\n\nĐang bật đồng bộ nên các thiết bị khác cũng bị xoá.' : '';
+    if(!window.confirm('Xoá toàn bộ tick, ghi chú và số đã nhập trên trang này?' + everywhere)) return;
     state = blank();
     fillFields(); render(); save();
   });
@@ -1077,7 +1085,8 @@
         window.alert('Tệp này không phải bản sao lưu của trang kế hoạch.');
         return;
       }
-      if(!window.confirm('Thay toàn bộ dữ liệu hiện tại bằng bản sao lưu này?')) return;
+      var everywhere = sync && sync.on() ? '\n\nĐang bật đồng bộ nên các thiết bị khác cũng nhận bản này.' : '';
+      if(!window.confirm('Thay toàn bộ dữ liệu hiện tại bằng bản sao lưu này?' + everywhere)) return;
       state = adopt(parsed);
       fillFields(); render(); save();
     };
@@ -1091,6 +1100,19 @@
   render();
   countdown();
   if(state.updatedAt) showSaved(true);
+
+  sync = window.NoxhSync ? window.NoxhSync.attach({
+    file: 'ke-hoach-tuan-le.json',
+    sections: ['checked', 'notes', 'pick', 'income'],
+    statusEl: elSync,
+    idleText: 'Tự lưu trên trình duyệt này',
+    getState: function(){ return state; },
+    applyState: function(s){
+      state = adopt(s);
+      try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){}
+      fillFields(); render();
+    }
+  }) : null;
 
   /* another tab of the same page changed the data */
   window.addEventListener('storage', function(e){
