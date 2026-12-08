@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch nộp hồ sơ NƠXH Tuân Lề</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Noto+Serif:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#F2F4F3;
+    --surface:#FFFFFF;
+    --ink:#16242A;
+    --ink-2:#2E4148;
+    --muted:#64757A;
+    --line:#D5DEDB;
+    --line-soft:#E4EAE8;
+    --official:#0E6E63;
+    --official-soft:#E2EFEC;
+    --seal:#B3282D;
+    --seal-soft:#F7E9E9;
+    --display:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --body:"Noto Serif",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#101A1D;
+      --surface:#17242A;
+      --ink:#E6EDEA;
+      --ink-2:#C3D2D0;
+      --muted:#8FA3A6;
+      --line:#27363D;
+      --line-soft:#1F2D33;
+      --official:#48B8A6;
+      --official-soft:#14302E;
+      --seal:#E5787E;
+      --seal-soft:#2C1B1D;
+    }
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+  p{margin:0}
+  a{color:var(--official);text-decoration-thickness:1px;text-underline-offset:3px}
+
+  .wrap{max-width:820px;margin:0 auto;padding-inline:20px;padding-block:0 72px}
+
+  /* ---------- sticky bar ---------- */
+  .bar{
+    position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-in{
+    max-width:820px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .bar-count{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+  .bar-count b{font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink)}
+  .track{flex:1 1 120px;height:5px;background:var(--line);border-radius:99px;overflow:hidden;min-width:90px}
+  .track span{display:block;height:100%;width:0%;background:var(--official);border-radius:99px;transition:width .25s ease}
+  .bar-btns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+  button{
+    font-family:var(--display);font-weight:600;font-size:13px;
+    background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:7px;
+    padding:7px 13px;cursor:pointer;
+  }
+  button:hover{border-color:var(--official);color:var(--official)}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--official);outline-offset:2px}
+  #sync{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .tools{display:none;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  @media (max-width:560px){
+    .bar-btns{display:none}
+    .tools{display:flex}
+  }
+
+  /* ---------- header ---------- */
+  header{padding-block:44px 30px;border-bottom:2px solid var(--ink);position:relative}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--official);margin-bottom:14px}
+  h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.022em;max-width:16ch}
+  .lede{margin-top:16px;max-width:60ch;color:var(--ink-2);font-size:17px}
+  .seal{
+    position:absolute;top:36px;right:0;
+    width:98px;height:98px;border-radius:50%;
+    border:1.5px solid var(--seal);
+    display:grid;place-content:center;text-align:center;
+    transform:rotate(-8deg);color:var(--seal);
+    font-family:var(--mono);font-size:9px;letter-spacing:.06em;line-height:1.5;
+    padding:8px;
+  }
+  .seal i{display:block;font-style:normal;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:0;margin:3px 0}
+  .seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid color-mix(in srgb, var(--seal) 35%, transparent)}
+  @media (max-width:700px){ .seal{position:static;margin-bottom:22px;transform:rotate(-4deg)} h1{max-width:none} }
+
+  /* ---------- sections ---------- */
+  section{padding-block:40px;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  .sec-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  h2{font-size:24px;font-weight:700;letter-spacing:-.012em}
+  h2 + .note{margin-top:12px;color:var(--ink-2);max-width:62ch}
+  .note{font-size:15px;color:var(--ink-2)}
+  .note + .note{margin-top:10px}
+  .small{font-size:13.5px;color:var(--muted)}
+  .num{font-family:var(--mono);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+
+  /* ---------- countdown cards ---------- */
+  .cards{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .card-d{font-family:var(--display);font-weight:700;font-size:19px;margin-top:5px;font-variant-numeric:tabular-nums}
+  .card-c{font-family:var(--mono);font-size:12px;color:var(--official);margin-top:3px}
+  .card.hard{border-color:var(--seal)}
+  .card.hard .card-c{color:var(--seal)}
+
+  /* ---------- specs ---------- */
+  .spec{margin-top:24px;display:grid;gap:0}
+  .spec-row{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 0;border-top:1px solid var(--line-soft)}
+  .spec-row:first-child{border-top:0}
+  .spec-k{font-family:var(--display);font-weight:600;font-size:14px;color:var(--ink)}
+  .spec-v{font-size:15px;color:var(--ink-2)}
+  @media (max-width:560px){ .spec-row{grid-template-columns:1fr;gap:4px} }
+
+  /* ---------- chips ---------- */
+  .pick-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+  .pick-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:100%}
+  .chip{
+    font-family:var(--display);font-weight:600;font-size:13.5px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+    border-radius:99px;padding:7px 15px;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--official);border-color:var(--official);color:#fff}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{color:#06201c} }
+
+  /* ---------- plan ---------- */
+  .group{margin-top:34px}
+  .group-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+  .group-n{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--seal);white-space:nowrap}
+  .group-count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  h3{font-size:18.5px;font-weight:700}
+  .group-note{margin-top:10px;font-size:14px;color:var(--ink-2)}
+  .item{
+    display:grid;grid-template-columns:26px 1fr;gap:14px;
+    padding:15px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .item input[type=checkbox]{
+    appearance:none;-webkit-appearance:none;
+    width:20px;height:20px;margin:3px 0 0;border:1.5px solid var(--muted);
+    border-radius:4px;background:var(--surface);cursor:pointer;display:grid;place-content:center;
+  }
+  .item input[type=checkbox]::after{
+    content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+    transform:rotate(-45deg) translateY(-1px);opacity:0;
+  }
+  .item input[type=checkbox]:checked{background:var(--official);border-color:var(--official)}
+  .item input[type=checkbox]:checked::after{opacity:1}
+  .it-body{min-width:0}
+  .it-title{display:block;font-family:var(--display);font-weight:600;font-size:15.5px;line-height:1.45;cursor:pointer}
+  .item input:checked ~ .it-body .it-title{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .it-meta{margin-top:5px;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .it-meta b{font-weight:600;color:var(--ink-2);font-family:var(--display)}
+  .tag{
+    display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;
+    padding:2px 7px;border-radius:4px;margin-right:6px;vertical-align:1px;
+    background:var(--official-soft);color:var(--official);white-space:nowrap;
+  }
+  .tag.req{background:var(--seal-soft);color:var(--seal)}
+  .tag.mine{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+  .item.late .tag.due{background:var(--seal-soft);color:var(--seal)}
+  .item.late .tag.due::after{content:" · đã quá mốc"}
+  .item.na{opacity:.45}
+  .flag{display:none;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);border:1px dashed var(--line);border-radius:4px;padding:1px 6px;margin-left:6px}
+  .item.na .flag{display:inline-block}
+
+  .note-btn{
+    margin-top:8px;padding:2px 0;border:0;background:none;
+    font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--muted);
+    text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;
+  }
+  .note-btn:hover{color:var(--official)}
+  textarea{
+    display:block;width:100%;margin-top:8px;min-height:44px;resize:vertical;
+    font-family:var(--body);font-size:14.5px;line-height:1.55;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:9px 11px;
+  }
+  textarea::placeholder{color:var(--muted);opacity:.8}
+  textarea[hidden]{display:none}
+  .note-print{display:none}
+
+  /* ---------- income check ---------- */
+  .calc{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){ .calc{grid-template-columns:1fr} }
+  .field label{display:block;font-family:var(--display);font-weight:600;font-size:13.5px;margin-bottom:6px}
+  .field input{
+    width:100%;font-family:var(--mono);font-size:16px;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:9px 11px;
+  }
+  .field .unit{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:4px}
+  .result{
+    margin-top:16px;padding:14px 16px;border-radius:8px;
+    background:var(--surface);border:1px solid var(--line);
+    font-family:var(--display);font-weight:600;font-size:15px;
+  }
+  .result.ok{border-color:var(--official);color:var(--official)}
+  .result.bad{border-color:var(--seal);color:var(--seal)}
+
+  /* ---------- table ---------- */
+  .scroll{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  th{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb, var(--paper) 60%, var(--surface))}
+  tr:last-child td{border-bottom:0}
+  td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* ---------- open points ---------- */
+  .traps{margin-top:22px;display:grid;gap:0}
+  .trap{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line-soft)}
+  .trap:first-child{border-top:0}
+  .trap .mark{color:var(--seal);font-family:var(--display);font-weight:800;font-size:15px;line-height:1.5}
+  .trap p{font-size:15px;color:var(--ink-2)}
+  .trap b{font-family:var(--display);color:var(--ink)}
+
+  .callout{
+    margin-top:24px;padding:18px 20px;border-left:3px solid var(--official);
+    background:var(--surface);border-radius:0 8px 8px 0;
+  }
+  .callout.warn{border-left-color:var(--seal)}
+  .callout h4{font-size:15px;font-weight:700;margin-bottom:7px}
+
+  .src{margin-top:20px;font-size:13px;color:var(--muted);line-height:2}
+  .src a{color:var(--muted)}
+  .src a:hover{color:var(--official)}
+  footer{padding-top:34px;font-size:13px;color:var(--muted);max-width:66ch}
+  .printonly{display:none}
+
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} html{scroll-behavior:auto} }
+
+  /* ---------- print ---------- */
+  @media print{
+    :root{--paper:#fff;--surface:#fff;--ink:#000;--ink-2:#1a1a1a;--muted:#555;--line:#999;--line-soft:#ccc;--official:#000;--official-soft:#eee;--seal:#000;--seal-soft:#eee}
+    body{font-size:11pt}
+    .bar,.tools,.note-btn,textarea,.pick-row,.calc{display:none !important}
+    .printonly{display:block}
+    .note-print:not(:empty){display:block;margin-top:6px;padding:6px 8px;border:1pt solid #999;font-size:10pt;white-space:pre-wrap}
+    .wrap{max-width:none;padding:0 12mm 0}
+    header{padding-block:0 14px;border-bottom:1.5pt solid #000}
+    h1{font-size:22pt}
+    .seal{position:static;margin-bottom:12px;width:74px;height:74px;transform:none}
+    section{padding-block:16px;break-inside:auto}
+    .item,.trap,.spec-row,.card{break-inside:avoid}
+    .item.na{display:none}
+    .item input[type=checkbox]{border:1pt solid #000;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .item input[type=checkbox]:checked{background:#fff}
+    .item input[type=checkbox]:checked::after{opacity:1;border-color:#000}
+    .item input:checked ~ .it-body .it-title{color:#000;text-decoration:none}
+    .scroll{border:1pt solid #999;overflow:visible}
+    table{min-width:0}
+    .src{display:none}
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-count"><b id="done">0</b> / <span id="total">0</span> bước</div>
+    <div class="track"><span id="fill"></span></div>
+    <div id="sync" role="status">Tự lưu trên trình duyệt này</div>
+    <div class="bar-btns">
+      <button type="button" data-act="export">Sao lưu</button>
+      <button type="button" data-act="import">Khôi phục</button>
+      <button type="button" data-act="print">In / PDF</button>
+      <button type="button" data-act="reset">Xoá dữ liệu</button>
+      <input type="file" id="file-import" accept="application/json,.json" hidden>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div class="seal">
+      CẬP NHẬT
+      <i>08·12·2026</i>
+      HÀ NỘI
+    </div>
+    <div class="eyebrow">Kế hoạch nộp hồ sơ · Nhà ở xã hội</div>
+    <h1>Kế hoạch nộp hồ sơ Tuân Lề</h1>
+    <p class="lede">Từng bước cần làm để nộp hồ sơ mua nhà ở xã hội tại dự án thôn Tuân Lề, xã Phúc Thịnh (Arlington Home, chủ đầu tư Công ty CP HNASA). Tick, ghi chú và các lựa chọn được lưu ngay trên trình duyệt này.</p>
+  </header>
+
+  <!-- ============ MỐC THỜI GIAN ============ -->
+  <section>
+    <div class="sec-eyebrow">Mốc thời gian</div>
+    <h2>Bốn ngày cần nhớ</h2>
+    <div class="cards">
+      <div class="card" data-date="2026-12-17" data-kind="open">
+        <div class="card-k">Mở nhận hồ sơ</div>
+        <div class="card-d">17/12/2026</div>
+        <div class="card-c"></div>
+      </div>
+      <div class="card hard" data-date="2027-01-17" data-kind="deadline">
+        <div class="card-k">Hạn chót nộp</div>
+        <div class="card-d">17/01/2027</div>
+        <div class="card-c"></div>
+      </div>
+      <div class="card" data-date="2027-01-30">
+        <div class="card-k">Vợ đi làm lại (ước tính)</div>
+        <div class="card-d">30/01/2027</div>
+        <div class="card-c"></div>
+      </div>
+      <div class="card" data-date="2027-02-16">
+        <div class="card-k">Hạn công khai danh sách</div>
+        <div class="card-d">16/02/2027</div>
+        <div class="card-c"></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px">Hai mốc đầu do chủ đầu tư công bố. Ngày vợ đi làm lại tính từ "trước Tết một tuần" (mùng 1 Tết Đinh Mùi là 06/02/2027). Hạn công khai danh sách tính theo Nghị định: 30 ngày kể từ ngày hết hạn nộp.</p>
+  </section>
+
+  <!-- ============ THÔNG TIN CỐ ĐỊNH ============ -->
+  <section>
+    <div class="sec-eyebrow">Thông tin đợt nhận hồ sơ</div>
+    <h2>Nộp ở đâu, khi nào</h2>
+    <p class="note">Theo thông báo kế hoạch tiếp nhận hồ sơ đợt 1 của HNASA, đăng ngày 16/11/2026.</p>
+    <div class="spec">
+      <div class="spec-row">
+        <div class="spec-k">Thời gian</div>
+        <div class="spec-v"><span class="num">17/12/2026</span> đến <span class="num">17/01/2027</span>, kể cả thứ Bảy và Chủ nhật. Sáng <span class="num">8h00–12h00</span>, chiều <span class="num">13h00–17h00</span>.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Nơi nộp</div>
+        <div class="spec-v">Văn phòng tư vấn và tiếp nhận hồ sơ: số 89, Quốc lộ 3, xã Đông Anh, thành phố Hà Nội.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Điện thoại</div>
+        <div class="spec-v"><a href="tel:0935672288" class="num">093.567.2288</a></div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Quỹ căn đợt 1</div>
+        <div class="spec-v"><span class="num">352</span> căn: <span class="num">316</span> bán, <span class="num">18</span> thuê mua, <span class="num">18</span> thuê.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Mốc dự kiến</div>
+        <div class="spec-v">Ký hợp đồng tháng 01/2027, bàn giao quý II/2028 (theo chủ đầu tư).</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Tải mẫu hồ sơ</div>
+        <div class="spec-v"><a href="https://drive.google.com/drive/folders/1aBOwF69UrVe_XClxZY4hc6GyJ4QenCeA" target="_blank" rel="noopener">Thư mục "Đối tượng 6" của HNASA</a> · <a href="https://hnasa.com.vn/cac-du-an/noxh-arlington-phuc-thinh" target="_blank" rel="noopener">trang dự án (đủ các đối tượng)</a></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>Kế hoạch này dựa trên</h4>
+      <p class="note">Cả hai vợ chồng làm ở công ty tư nhân, tức là "Đối tượng 6" (khoản 6 Điều 76 Luật Nhà ở 2023: người lao động đang làm việc tại doanh nghiệp). Căn nhà đang ở đứng tên cá nhân bố mẹ vợ, nên hai vợ chồng thuộc diện chưa có nhà ở (Mẫu 02). Còn hai điều đang giả định: cả hai có hợp đồng lao động, và không đứng tên nhà đất nào khác tại Hà Nội. Nếu khác, bộ mẫu sẽ khác: xem bước 1 và 2.</p>
+    </div>
+  </section>
+
+  <!-- ============ KẾ HOẠCH ============ -->
+  <section id="plan">
+    <div class="sec-eyebrow">Kế hoạch</div>
+    <h2>Từng bước cần làm</h2>
+    <p class="note">Các mốc ghi "Đề xuất" là gợi ý để kịp hạn, không phải quy định. Chỉ khoảng 17/12/2026–17/01/2027 là mốc của chủ đầu tư.</p>
+
+    <!-- ---- GĐ 1 ---- -->
+    <div class="group">
+      <div class="group-head"><span class="group-n">GIAI ĐOẠN 1</span><h3>Kiểm tra điều kiện</h3><span class="group-count"></span></div>
+
+      <div class="item" data-due="2026-12-10">
+        <input type="checkbox" id="s-doituong">
+        <div class="it-body">
+          <label class="it-title" for="s-doituong">1. Xác định đối tượng của từng người</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 10/12</span> Người lao động có hợp đồng tại doanh nghiệp là <b>Đối tượng 6</b>. Nếu một người là cán bộ, công chức, viên chức (Đối tượng 8) hoặc lao động tự do không có hợp đồng (Đối tượng 5) thì tải bộ mẫu của đối tượng đó trên trang dự án.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-10">
+        <input type="checkbox" id="s-nhao">
+        <div class="it-body">
+          <label class="it-title" for="s-nhao">2. Kiểm tra điều kiện nhà ở của cả hai vợ chồng</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 10/12</span> Cả hai không có tên trong Giấy chứng nhận nhà đất nào tại Hà Nội (Điều 29 Nghị định 100/2024). Kiểm tra cả căn nhà đang ở: nếu Giấy chứng nhận đứng tên vợ hoặc chồng thì không còn thuộc diện chưa có nhà. Nhà ở tỉnh khác không tính. Nếu có nhà: diện tích bình quân dưới <b>15 m² sàn/người</b> thì dùng Mẫu 03; nhà xa nơi làm việc thì dùng bộ biểu mẫu theo Quyết định 51/2026 của Hà Nội.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-10">
+        <input type="checkbox" id="s-chuahuong">
+        <div class="it-body">
+          <label class="it-title" for="s-chuahuong">3. Xác nhận chưa từng mua, thuê mua nhà ở xã hội tại Hà Nội</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 10/12</span> Đây là nội dung cam kết ở mục 9 của Đơn đăng ký: chưa được mua hoặc thuê mua nhà ở xã hội, chưa hưởng chính sách hỗ trợ nhà ở dưới mọi hình thức tại thành phố nơi có dự án.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-10">
+        <input type="checkbox" id="s-thunhap">
+        <div class="it-body">
+          <label class="it-title" for="s-thunhap">4. Ước tính tổng thu nhập hai vợ chồng</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 10/12</span> Tổng thu nhập thực nhận bình quân của hai vợ chồng không quá <b>50 triệu đồng/tháng</b>, tính theo bảng lương do nơi làm việc xác nhận, trong 12 tháng liền kề tính từ thời điểm xác nhận (Nghị định 136/2026). Dùng <a href="#income">ô tính bên dưới</a>.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-10">
+        <input type="checkbox" id="s-motduan">
+        <div class="it-body">
+          <label class="it-title" for="s-motduan">5. Bảo đảm không nộp hồ sơ ở dự án khác cùng lúc</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 10/12</span> Mỗi hộ gia đình không được đồng thời đăng ký mua nhà ở xã hội tại nhiều dự án trong cùng một thời điểm (điểm c khoản 1 Điều 38 Nghị định 100/2024).</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-10">
+        <input type="checkbox" id="s-hinhthuc">
+        <div class="it-body">
+          <label class="it-title" for="s-hinhthuc">6. Chọn hình thức đăng ký và người đứng đơn</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 10/12</span> Chọn một: mua, thuê mua, hoặc thuê. Ưu tiên "nữ giới" (được mua không phải bốc thăm theo tỷ lệ) chỉ áp dụng khi người đứng đơn là nữ đơn thân hoặc là <b>chủ hộ trên cơ sở dữ liệu cư trú</b>: kiểm tra trên VNeID xem ai là chủ hộ trước khi quyết định ai đứng đơn.</div>
+        </div>
+      </div>
+      <div class="item" data-due="2026-12-12">
+        <input type="checkbox" id="s-tamtru">
+        <div class="it-body">
+          <label class="it-title" for="s-tamtru">7. Chồng đăng ký tạm trú tại nơi đang ở ở Hà Nội</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 12/12</span> Không phải điều kiện để mua nhà ở xã hội, nhưng Luật Cư trú yêu cầu đăng ký tạm trú khi ở ngoài xã nơi thường trú từ 30 ngày trở lên. Làm trên VNeID hoặc Cổng dịch vụ công, cần chủ hộ hoặc chủ nhà đồng ý. Nên xong trước khi xin các giấy xác nhận, để địa chỉ trên Mẫu 01a, Mẫu 02 và ảnh chụp VNeID khớp nhau.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- GĐ 2 ---- -->
+    <div class="group">
+      <div class="group-head"><span class="group-n">GIAI ĐOẠN 2</span><h3>Hỏi chủ đầu tư các điểm chưa rõ</h3><span class="group-count"></span></div>
+      <p class="group-note">Gọi <a href="tel:0935672288" class="num">093.567.2288</a> hoặc đến số 89 Quốc lộ 3. Ghi câu trả lời vào ô dưới mỗi câu hỏi. <span class="tag due">Đề xuất: trước 12/12</span></p>
+
+      <div class="item q" data-due="2026-12-12">
+        <input type="checkbox" id="q-thaisan">
+        <div class="it-body">
+          <label class="it-title" for="q-thaisan">8. Các tháng vợ nghỉ thai sản được xác nhận thu nhập thế nào?</label>
+          <div class="it-meta">Công ty xác nhận đủ 12 tháng và ghi rõ các tháng nghỉ, hay phải thêm xác nhận của Công an cấp xã cho các tháng nghỉ? Vợ vẫn còn hợp đồng lao động trong lúc nghỉ. Sau khi có câu trả lời, chọn kết quả ở cuối giai đoạn này.</div>
+        </div>
+      </div>
+
+      <div class="item q" data-due="2026-12-12">
+        <input type="checkbox" id="q-trocap">
+        <div class="it-body">
+          <label class="it-title" for="q-trocap">9. Trợ cấp thai sản có tính vào thu nhập không, và bình quân chia cho mấy tháng?</label>
+          <div class="it-meta">Trợ cấp do BHXH chi trả, không nằm trong bảng lương của công ty. Hỏi rõ bình quân chia cho 12 tháng hay chỉ cho số tháng có lương.</div>
+        </div>
+      </div>
+
+      <div class="item q" data-due="2026-12-12">
+        <input type="checkbox" id="q-vo01a">
+        <div class="it-body">
+          <label class="it-title" for="q-vo01a">10. Vợ/chồng của người đứng đơn có nộp Mẫu 01a và bảng lương riêng không?</label>
+          <div class="it-meta">Thông tư 32/2025 buộc vợ hoặc chồng cũng kê khai thu nhập, nhưng danh mục của HNASA chỉ ghi số lượng 01 và không nói rõ bản của người còn lại.</div>
+        </div>
+      </div>
+
+      <div class="item q" data-due="2026-12-12">
+        <input type="checkbox" id="q-sobo">
+        <div class="it-body">
+          <label class="it-title" for="q-sobo">11. Nộp mấy bộ, và danh mục hồ sơ có thay đổi không?</label>
+          <div class="it-meta">Tệp "Danh mục thành phần hồ sơ" trên Drive ghi ngày 21/9, trước khi có kế hoạch chính thức. Hỏi thêm "bản công chứng" trong danh mục có phải là bản sao chứng thực không.</div>
+        </div>
+      </div>
+
+      <div class="item q" data-due="2026-12-12">
+        <input type="checkbox" id="q-heso">
+        <div class="it-body">
+          <label class="it-title" for="q-heso">12. Hà Nội có áp hệ số điều chỉnh mức trần 50 triệu không?</label>
+          <div class="it-meta">Nghị định cho phép UBND cấp tỉnh quyết định hệ số điều chỉnh. HNASA có dẫn Nghị quyết 72/2026/NQ-HĐND trong căn cứ pháp lý.</div>
+        </div>
+      </div>
+
+      <div class="item q" data-due="2026-12-12">
+        <input type="checkbox" id="q-thanhtoan">
+        <div class="it-body">
+          <label class="it-title" for="q-thanhtoan">13. Tiến độ thanh toán, tiền đặt cọc và ngân hàng cho vay?</label>
+          <div class="it-meta">Chưa nguồn nào công bố các nội dung này.</div>
+        </div>
+      </div>
+
+      <div class="item q" data-due="2026-12-12">
+        <input type="checkbox" id="q-boctham">
+        <div class="it-body">
+          <label class="it-title" for="q-boctham">14. Ngày và hình thức bốc thăm, nơi công bố danh sách?</label>
+          <div class="it-meta">Theo Nghị định, hình thức bốc thăm do chủ đầu tư quyết định.</div>
+        </div>
+      </div>
+
+      <div class="item q" data-due="2026-12-12">
+        <input type="checkbox" id="q-thuemua">
+        <div class="it-body">
+          <label class="it-title" for="q-thuemua">15. Nếu cân nhắc thuê mua: tỷ lệ trả trước và thời hạn thuê mua?</label>
+          <div class="it-meta">Giá thuê mua đã công bố là 281.832 đồng/m²/tháng; tỷ lệ trả trước và thời hạn chưa công bố. Bỏ qua nếu chỉ đăng ký mua.</div>
+        </div>
+      </div>
+
+      <div class="item q" data-due="2026-12-12">
+        <input type="checkbox" id="q-cutru">
+        <div class="it-body">
+          <label class="it-title" for="q-cutru">16. VNeID của chồng chỉ có thường trú ở tỉnh khác thì có ảnh hưởng gì không?</label>
+          <div class="it-meta">Danh mục yêu cầu ảnh chụp thông tin cư trú trên VNeID. Hỏi rõ họ có cần tạm trú tại Hà Nội không, và mục "Nơi ở hiện tại" trên các mẫu ghi theo địa chỉ nào.</div>
+        </div>
+      </div>
+
+      <div class="pick-row">
+        <span class="pick-label">Kết quả câu 8: chủ đầu tư yêu cầu gì cho các tháng nghỉ thai sản?</span>
+        <button type="button" class="chip" data-pick="maternity" data-val="congty" aria-pressed="false">Chỉ cần công ty xác nhận</button>
+        <button type="button" class="chip" data-pick="maternity" data-val="congan" aria-pressed="false">Cần thêm xác nhận của Công an xã</button>
+      </div>
+    </div>
+
+    <!-- ---- GĐ 3 ---- -->
+    <div class="group">
+      <div class="group-head"><span class="group-n">GIAI ĐOẠN 3</span><h3>Tải và in mẫu</h3><span class="group-count"></span></div>
+
+      <div class="item" data-due="2026-12-10">
+        <input type="checkbox" id="s-taimau">
+        <div class="it-body">
+          <label class="it-title" for="s-taimau">17. Tải bộ mẫu "Đối tượng 6" từ thư mục của HNASA</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 10/12</span> Gồm: Danh mục thành phần hồ sơ, <b>Mẫu số 01</b> (Đơn đăng ký), <b>Mẫu số 01a</b> (đối tượng, thu nhập), <b>Mẫu số 02</b> (chưa có nhà), và mẫu "Giấy xác nhận về thu nhập" 12 tháng. <a href="https://drive.google.com/drive/folders/1aBOwF69UrVe_XClxZY4hc6GyJ4QenCeA" target="_blank" rel="noopener">Mở thư mục</a>.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-10">
+        <input type="checkbox" id="s-inmau">
+        <div class="it-body">
+          <label class="it-title" for="s-inmau">18. In mẫu: Mẫu 01 một bản, Mẫu 02 một bản, Mẫu 01a và giấy xác nhận thu nhập mỗi người một bản</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 10/12</span> <span class="tag mine">gợi ý</span> In sẵn Mẫu 01a và giấy xác nhận thu nhập cho cả hai người, cho tới khi chủ đầu tư trả lời khác ở câu 10.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- GĐ 4 ---- -->
+    <div class="group">
+      <div class="group-head"><span class="group-n">GIAI ĐOẠN 4</span><h3>Xin xác nhận</h3><span class="group-count"></span></div>
+      <p class="group-note">Thu nhập tính 12 tháng liền kề từ ngày xác nhận, nên xin các giấy gần nhau. Vợ đi làm lại sau hạn nộp, vì vậy giấy của vợ phải xin công ty ký trong lúc đang nghỉ.</p>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-01a-chong">
+        <div class="it-body">
+          <label class="it-title" for="s-01a-chong">19. Mẫu 01a của chồng: công ty ký tên, đóng dấu</label>
+          <div class="it-meta"><span class="tag req">Mẫu số 01a</span><span class="tag due">Đề xuất: trước 20/12</span> Mục 8 ghi đối tượng "Công nhân, người lao động đang làm việc tại doanh nghiệp…". Mục 9 ghi thu nhập bình quân hàng tháng thực nhận theo bảng lương. <b>Bản gốc.</b></div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-luong-chong">
+        <div class="it-body">
+          <label class="it-title" for="s-luong-chong">20. Bảng lương 12 tháng liền kề của chồng</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 20/12</span> Dùng mẫu "Giấy xác nhận về thu nhập" của HNASA: 12 dòng "Mức thu nhập hàng tháng do Công ty chi trả", công ty ký tên, đóng dấu. <b>Bản gốc.</b></div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-01a-vo">
+        <div class="it-body">
+          <label class="it-title" for="s-01a-vo">21. Mẫu 01a của vợ: công ty của vợ ký tên, đóng dấu</label>
+          <div class="it-meta"><span class="tag req">Mẫu số 01a</span><span class="tag due">Đề xuất: trước 20/12</span> Vợ/chồng của người đứng đơn kê khai theo mẫu này thì không phải điền mục 8. Liên hệ phòng nhân sự sớm vì vợ đang nghỉ. <b>Bản gốc.</b></div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-luong-vo">
+        <div class="it-body">
+          <label class="it-title" for="s-luong-vo">22. Bảng lương 12 tháng liền kề của vợ</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 20/12</span> Các tháng nghỉ thai sản công ty không trả lương. Đề nghị công ty ghi theo đúng cách chủ đầu tư trả lời ở câu 8 và 9. <b>Bản gốc.</b></div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-thaisan-giayto">
+        <div class="it-body">
+          <label class="it-title" for="s-thaisan-giayto">23. Giấy tờ chứng minh thời gian nghỉ thai sản (dự phòng)</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 20/12</span><span class="tag mine">gợi ý</span> Giấy tờ nghỉ thai sản của công ty và lịch sử hưởng trợ cấp trên VssID. Không có trong danh mục của HNASA; mang theo để giải thích các tháng không có lương.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-24" data-when="maternity=congan">
+        <input type="checkbox" id="s-mau05">
+        <div class="it-body">
+          <label class="it-title" for="s-mau05">24. Xác nhận của Công an cấp xã cho các tháng vợ nghỉ<span class="flag">chưa áp dụng · chọn kết quả câu 8</span></label>
+          <div class="it-meta"><span class="tag req">Mẫu số 05</span><span class="tag due">Đề xuất: trước 24/12</span> Chỉ làm nếu chủ đầu tư yêu cầu. Công an xã nơi thường trú, tạm trú hoặc nơi ở hiện tại xác nhận trong 07 ngày kể từ ngày nhận đơn.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-mau02">
+        <div class="it-body">
+          <label class="it-title" for="s-mau02">25. Mẫu 02: xin xác nhận chưa có nhà ở cho cả hai vợ chồng</label>
+          <div class="it-meta"><span class="tag req">Mẫu số 02</span><span class="tag due">Đề xuất: nộp xin trước 20/12</span> Một tờ khai chung, có mục họ tên và CCCD của vợ/chồng. Theo danh mục của HNASA, nơi xác nhận là <b>Chi nhánh Văn phòng đăng ký đất đai Đông Anh</b>. Theo Nghị định, cơ quan xác nhận trong 07 ngày. Muộn nhất nên nộp xin trước 08/01/2027 để kịp hạn. <b>Bản gốc.</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- GĐ 5 ---- -->
+    <div class="group">
+      <div class="group-head"><span class="group-n">GIAI ĐOẠN 5</span><h3>Giấy tờ nhân thân nộp kèm</h3><span class="group-count"></span></div>
+      <p class="group-note">Theo mục II "Tài liệu nộp kèm" trong danh mục của HNASA; mỗi loại 01 bản.</p>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-cccd">
+        <div class="it-body">
+          <label class="it-title" for="s-cccd">26. CCCD hoặc hộ chiếu của người đăng ký và vợ/chồng</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 20/12</span> Bản công chứng.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-vneid">
+        <div class="it-body">
+          <label class="it-title" for="s-vneid">27. Ảnh chụp thông tin nơi cư trú trên VNeID</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 20/12</span> Bản photo, có chữ ký của người đăng ký và vợ/chồng.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-kethon">
+        <div class="it-body">
+          <label class="it-title" for="s-kethon">28. Giấy chứng nhận kết hôn</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 20/12</span> Bản công chứng.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-20">
+        <input type="checkbox" id="s-khaisinh">
+        <div class="it-body">
+          <label class="it-title" for="s-khaisinh">29. Giấy khai sinh của các con</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 20/12</span> Bản công chứng.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- GĐ 6 ---- -->
+    <div class="group">
+      <div class="group-head"><span class="group-n">GIAI ĐOẠN 6</span><h3>Điền đơn và rà soát</h3><span class="group-count"></span></div>
+
+      <div class="item" data-due="2026-12-24">
+        <input type="checkbox" id="s-don">
+        <div class="it-body">
+          <label class="it-title" for="s-don">30. Điền Đơn đăng ký mua, thuê mua, thuê nhà ở xã hội</label>
+          <div class="it-meta"><span class="tag req">Mẫu số 01</span><span class="tag due">Đề xuất: trước 24/12</span> Mẫu theo Phụ lục Nghị định 136/2026. Đánh dấu hình thức đăng ký; "Kính gửi" ghi tên chủ đầu tư (Công ty CP HNASA); mục 6 ghi đối tượng; mục 7 chọn <b>7.1</b> nếu chưa có nhà; mục 8.1 chọn ô <b>đã kết hôn, tổng thu nhập không quá 50 triệu</b>; ký và ghi rõ họ tên. <b>Bản gốc.</b></div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-24">
+        <input type="checkbox" id="s-rasoat">
+        <div class="it-body">
+          <label class="it-title" for="s-rasoat">31. Rà soát toàn bộ hồ sơ</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 24/12</span> Đủ chữ ký và dấu; họ tên, số CCCD khớp giữa các giấy; giấy xác nhận còn hạn. Nghị định ghi giấy có giá trị 12 tháng kể từ thời điểm xác nhận, Thông tư 32/2025 ghi 06 tháng: an toàn nhất là dùng giấy mới xin.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2026-12-24">
+        <input type="checkbox" id="s-saoluu">
+        <div class="it-body">
+          <label class="it-title" for="s-saoluu">32. Chụp hoặc photo lưu một bộ trước khi nộp</label>
+          <div class="it-meta"><span class="tag due">Đề xuất: trước 24/12</span><span class="tag mine">gợi ý</span> Các giấy xác nhận nộp bản gốc, nên giữ lại bản chụp để đối chiếu và dùng cho ngân hàng.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- GĐ 7 ---- -->
+    <div class="group">
+      <div class="group-head"><span class="group-n">GIAI ĐOẠN 7</span><h3>Nộp hồ sơ</h3><span class="group-count"></span></div>
+
+      <div class="item" data-due="2027-01-17">
+        <input type="checkbox" id="s-nop">
+        <div class="it-body">
+          <label class="it-title" for="s-nop">33. Nộp hồ sơ tại văn phòng tiếp nhận</label>
+          <div class="it-meta"><span class="tag req due">Hạn cứng: 17/01/2027</span> Số 89, Quốc lộ 3, xã Đông Anh. Từ 17/12/2026, 8h00–12h00 và 13h00–17h00, kể cả thứ Bảy và Chủ nhật. Nên nộp sớm để còn thời gian bổ sung nếu thiếu.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2027-01-17">
+        <input type="checkbox" id="s-biennhan">
+        <div class="it-body">
+          <label class="it-title" for="s-biennhan">34. Lấy giấy biên nhận và hỏi cách tra cứu hồ sơ</label>
+          <div class="it-meta"><span class="tag mine">gợi ý</span> Trang dự án của HNASA có nhắc tra cứu tiến độ hồ sơ trực tuyến bằng mã Tracking ID nhưng không có hướng dẫn; hỏi tại quầy.</div>
+        </div>
+      </div>
+
+      <div class="item" data-due="2027-01-17">
+        <input type="checkbox" id="s-khongtrunggian">
+        <div class="it-body">
+          <label class="it-title" for="s-khongtrunggian">35. Chỉ nộp trực tiếp tại địa điểm đã công bố, không qua trung gian</label>
+          <div class="it-meta">Theo báo Pháp luật Việt Nam dẫn Sở Xây dựng Hà Nội: chủ đầu tư chỉ tiếp nhận hồ sơ tại địa điểm duy nhất đã công bố; không nộp qua tổ chức, cá nhân trung gian hay sàn giao dịch chưa được uỷ quyền.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- GĐ 8 ---- -->
+    <div class="group">
+      <div class="group-head"><span class="group-n">GIAI ĐOẠN 8</span><h3>Sau khi nộp</h3><span class="group-count"></span></div>
+
+      <div class="item" data-due="2027-02-16">
+        <input type="checkbox" id="s-danhsach">
+        <div class="it-body">
+          <label class="it-title" for="s-danhsach">36. Theo dõi danh sách hồ sơ đủ điều kiện</label>
+          <div class="it-meta"><span class="tag due">Theo Nghị định: chậm nhất 16/02/2027</span> Chủ đầu tư công khai trong 30 ngày kể từ ngày hết hạn nộp, tại địa điểm dự án và trang <a href="https://hnasa.com.vn" target="_blank" rel="noopener">hnasa.com.vn</a>. Hồ sơ không đủ điều kiện được trả lại kèm lý do trong 15 ngày kể từ ngày công khai.</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <input type="checkbox" id="s-boctham">
+        <div class="it-body">
+          <label class="it-title" for="s-boctham">37. Tham gia bốc thăm nếu số hồ sơ nhiều hơn số căn</label>
+          <div class="it-meta">Có đại diện Sở Xây dựng, UBND xã và Công an xã giám sát. Nếu số hồ sơ đủ điều kiện bằng hoặc ít hơn số căn thì mua bán theo thoả thuận với chủ đầu tư.</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <input type="checkbox" id="s-giudk">
+        <div class="it-body">
+          <label class="it-title" for="s-giudk">38. Giữ đủ điều kiện đến lúc ký hợp đồng</label>
+          <div class="it-meta">Người đăng ký chịu trách nhiệm bảo đảm đối tượng và điều kiện tại thời điểm ký hợp đồng mua bán: không đứng tên nhà đất tại Hà Nội, thu nhập không vượt trần.</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <input type="checkbox" id="s-taichinh">
+        <div class="it-body">
+          <label class="it-title" for="s-taichinh">39. Chuẩn bị tài chính và hỏi ngân hàng</label>
+          <div class="it-meta"><span class="tag mine">gợi ý</span> Giá căn theo <a href="#price">bảng giá</a>, cộng kinh phí bảo trì 2%. Tiến độ thanh toán và ngân hàng cho vay lấy theo câu trả lời ở câu 13.</div>
+        </div>
+      </div>
+
+      <div class="item">
+        <input type="checkbox" id="s-kyhd">
+        <div class="it-body">
+          <label class="it-title" for="s-kyhd">40. Ký hợp đồng mua bán</label>
+          <div class="it-meta">Chủ đầu tư dự kiến tháng 01/2027. Theo trình tự của Nghị định, việc ký diễn ra sau khi có danh sách đủ điều kiện và bốc thăm, nên mốc thực tế có thể muộn hơn.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THU NHẬP ============ -->
+  <section id="income">
+    <div class="sec-eyebrow">Tự kiểm tra</div>
+    <h2>Tổng thu nhập so với trần 50 triệu</h2>
+    <p class="note">Nhập thu nhập thực nhận bình quân hàng tháng của từng người, theo bảng lương 12 tháng liền kề. Đây chỉ là phép cộng để tự kiểm tra; con số chính thức là số công ty xác nhận trên Mẫu 01a.</p>
+    <div class="calc">
+      <div class="field">
+        <label for="inc-h">Chồng</label>
+        <input type="number" id="inc-h" inputmode="decimal" min="0" step="0.1" placeholder="0">
+        <div class="unit">triệu đồng/tháng</div>
+      </div>
+      <div class="field">
+        <label for="inc-w">Vợ</label>
+        <input type="number" id="inc-w" inputmode="decimal" min="0" step="0.1" placeholder="0">
+        <div class="unit">triệu đồng/tháng</div>
+      </div>
+    </div>
+    <div class="result" id="inc-result" role="status">Nhập hai con số để xem tổng.</div>
+    <p class="small" style="margin-top:12px">Chưa rõ bình quân của vợ chia cho 12 tháng hay chỉ cho số tháng có lương, và Hà Nội có áp hệ số điều chỉnh mức trần hay không (câu 9 và 12).</p>
+  </section>
+
+  <!-- ============ GIÁ ============ -->
+  <section id="price">
+    <div class="sec-eyebrow">Giá</div>
+    <h2>Giá đã công bố</h2>
+    <p class="note">Theo Quyết định 88/2026/QĐ-HNASA ngày 30/10/2026, Sở Xây dựng Hà Nội đăng ngày 16/11/2026.</p>
+    <div class="spec">
+      <div class="spec-row">
+        <div class="spec-k">Giá bán bình quân</div>
+        <div class="spec-v"><span class="num">29.797.290 đồng/m²</span> sàn diện tích sử dụng. Đã gồm thuế GTGT 5%, chưa gồm kinh phí bảo trì 2% và hệ số điều chỉnh theo vị trí từng căn.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Giá thuê mua</div>
+        <div class="spec-v"><span class="num">281.832 đồng/m²/tháng</span>. Đã gồm thuế GTGT, chưa gồm bảo trì.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Giá thuê</div>
+        <div class="spec-v"><span class="num">108.209 đồng/m²/tháng</span>. Chưa gồm thuế GTGT và bảo trì.</div>
+      </div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Loại căn bán</th><th>Diện tích thông thủy</th><th>Giá (đã VAT, chưa bảo trì)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 phòng ngủ</td><td class="n">36,2–51,2 m²</td><td class="n">khoảng 1,07–1,48 tỷ</td></tr>
+          <tr><td>2 phòng ngủ</td><td class="n">54,5–63,4 m²</td><td class="n">khoảng 1,59–1,83 tỷ</td></tr>
+          <tr><td>3 phòng ngủ</td><td class="n">63,7–69,8 m²</td><td class="n">khoảng 1,86–2,12 tỷ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:12px">Khoảng giá đọc từ bảng giá 316 căn trong bản quét của Sở, có thể lệch nhỏ; xem giá từng căn trong <a href="https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/11/17/document-12-1794885056841438525643.pdf" target="_blank" rel="noopener">tệp gốc</a>. Bảng giá ghi diện tích 36,2–69,8 m², thông báo kế hoạch ghi 37,6–71,3 m²; chưa rõ vì sao khác nhau.</p>
+  </section>
+
+  <!-- ============ CHƯA CHẮC ============ -->
+  <section>
+    <div class="sec-eyebrow">Lưu ý</div>
+    <h2>Những điểm chưa có nguồn xác nhận</h2>
+    <div class="traps">
+      <div class="trap"><span class="mark">1</span><p><b>Thu nhập các tháng nghỉ thai sản.</b> Hướng dẫn gần nhất của Bộ Xây dựng (VTV, 06/08/2026): doanh nghiệp xác nhận khoảng thời gian làm việc, Công an cấp xã xác nhận khoảng thời gian không ký hợp đồng lao động, tổng đủ 12 tháng liền kề. Câu trả lời không nói rõ trường hợp vẫn còn hợp đồng trong lúc nghỉ.</p></div>
+      <div class="trap"><span class="mark">2</span><p><b>Bản của vợ/chồng.</b> Danh mục của HNASA không ghi rõ Mẫu 01a và bảng lương của người còn lại.</p></div>
+      <div class="trap"><span class="mark">3</span><p><b>Danh mục hồ sơ có thể đổi.</b> Tệp danh mục ghi ngày 21/9, trước khi có kế hoạch chính thức ngày 16/11.</p></div>
+      <div class="trap"><span class="mark">4</span><p><b>Hệ số điều chỉnh của Hà Nội.</b> Chưa đọc được Nghị quyết 72/2026/NQ-HĐND.</p></div>
+      <div class="trap"><span class="mark">5</span><p><b>Thanh toán, đặt cọc, vay, bốc thăm.</b> Chưa nguồn nào công bố.</p></div>
+      <div class="trap"><span class="mark">6</span><p><b>Thông tin cư trú.</b> Quy định hiện hành không đặt điều kiện thường trú hay tạm trú tại Hà Nội, nhưng chưa rõ chủ đầu tư xử lý thế nào khi VNeID chỉ có địa chỉ ở tỉnh khác.</p></div>
+      <div class="trap"><span class="mark">7</span><p><b>Thông báo riêng của Sở Xây dựng</b> về kế hoạch nhận hồ sơ không tìm thấy trên trang của Sở; kế hoạch lấy từ trang HNASA.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="tools">
+      <button type="button" data-act="export">Sao lưu</button>
+      <button type="button" data-act="import">Khôi phục</button>
+      <button type="button" data-act="print">In / PDF</button>
+      <button type="button" data-act="reset">Xoá dữ liệu</button>
+    </div>
+    <p class="printonly" style="margin-bottom:10px">Kế hoạch nộp hồ sơ nhà ở xã hội Tuân Lề, xã Phúc Thịnh. Cập nhật 08/12/2026.</p>
+    <p>Trang này là kế hoạch tự chuẩn bị, không thay thế thông báo của chủ đầu tư hay hướng dẫn của cơ quan nhà nước. Dữ liệu bạn nhập chỉ lưu trong trình duyệt này, gắn với vị trí của tệp; dùng "Sao lưu" trước khi đổi máy, đổi trình duyệt hoặc di chuyển tệp. Danh mục giấy tờ chung: <a href="index.html">index.html</a>.</p>
+    <div class="src">
+      Nguồn ·
+      <a href="https://hnasa.com.vn/cong-bo-cong-khai-ke-hoach-tiep-nhan-ho-so-dang-ky-mua-thue-thue-mua-nha-o-xa-hoi-thuoc-du-an-dau-tu-xay-dung-khu-noxh-thuoc-du-an-dtxd-htkt-khu-dau-gia-quyen-su-dung-dat-thon-tuan-le-xa-phuc-thinh.html">HNASA — kế hoạch tiếp nhận hồ sơ đợt 1</a> ·
+      <a href="https://drive.google.com/drive/folders/1aBOwF69UrVe_XClxZY4hc6GyJ4QenCeA">HNASA — danh mục và mẫu hồ sơ Đối tượng 6</a> ·
+      <a href="https://hnasa.com.vn/hnasa-chinh-thuc-cong-bo-gia-ban-gia-thue-mua-va-gia-cho-thue-nha-o-xa-hoi-arlingt.html">HNASA — công bố giá</a> ·
+      <a href="https://soxaydung.hanoi.gov.vn/kinh-te-vat-lieu-xay-dung/cong-khai-gia-ban-gia-thue-mua-gia-cho-thue-nha-o-xa-hoi-tai-du-an-xay-dung-khu-nha-o-xa-hoi-thuoc-du-an-xay-dung-ha-tang-ky-thuat-khu-dau-gia-quyen-su-dung-datthon-tuan-le-xa-phuc-thinh-thanh-pho-ha-noi-2661261117101101774.htm">Sở Xây dựng Hà Nội — công khai giá</a> ·
+      <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/13-vbhn-bxd.pdf">Văn bản hợp nhất Nghị định 100/2024</a> ·
+      <a href="https://luatvietnam.vn/dat-dai/nghi-dinh-136-2026-nd-cp-sua-doi-bo-sung-nghi-dinh-100-2024-ve-quan-ly-nha-o-xa-hoi-431163-d1.html">Nghị định 136/2026</a> ·
+      <a href="https://luatvietnam.vn/dat-dai/thong-tu-32-2025-tt-bxd-sua-doi-thong-tu-05-2024-tt-bxd-ve-luat-nha-o-418519-d1.html">Thông tư 32/2025</a> ·
+      <a href="https://luatvietnam.vn/dat-dai/thong-tu-08-2026-tt-bxd-sua-doi-bo-sung-quy-dinh-linh-vuc-nha-o-bo-xay-dung-426532-d1.html">Thông tư 08/2026</a> ·
+      <a href="https://vtv.vn/co-6-thang-nghi-thai-san-xac-nhan-thu-nhap-mua-nha-o-xa-hoi-the-nao-100260806053612436.htm">VTV — xác nhận thu nhập khi nghỉ thai sản</a> ·
+      <a href="https://doanhnhan.baophapluat.vn/ha-noi-nha-o-xa-hoi-tai-phuc-thinh-co-gia-tam-tinh-29-7-trieu-dong-m2.html">Pháp luật Việt Nam — lưu ý của Sở Xây dựng</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var LS = "noxh-tuanle-plan-v1";
+  var INCOME_CAP = 50;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var all = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var items = all('.item');
+  var groups = all('.group');
+  var chips = all('.chip');
+  var elDone = $('done'), elTotal = $('total'), elFill = $('fill'), elSync = $('sync');
+  var incH = $('inc-h'), incW = $('inc-w'), incResult = $('inc-result');
+
+  var state = blank();
+  function blank(){ return { v:1, checked:{}, notes:{}, pick:{}, income:{}, updatedAt:0 }; }
+  function obj(x){ return (x && typeof x === 'object' && !Array.isArray(x)) ? x : {}; }
+  function adopt(o){
+    var s = blank();
+    o = obj(o);
+    s.checked = obj(o.checked); s.notes = obj(o.notes); s.pick = obj(o.pick); s.income = obj(o.income);
+    s.updatedAt = +o.updatedAt || 0;
+    return s;
+  }
+
+  /* ---------- storage ---------- */
+  function readLocal(){
+    try{ var raw = localStorage.getItem(LS); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+  }
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  function showSaved(ok){
+    if(!ok){ elSync.textContent = 'Không lưu được trên trình duyệt này'; return; }
+    var d = new Date(state.updatedAt || Date.now());
+    elSync.textContent = 'Đã lưu ' + two(d.getHours()) + ':' + two(d.getMinutes());
+  }
+  function save(){
+    state.updatedAt = Date.now();
+    try{ localStorage.setItem(LS, JSON.stringify(state)); showSaved(true); }
+    catch(e){ showSaved(false); }
+  }
+  var timer = null;
+  function saveSoon(){ clearTimeout(timer); timer = setTimeout(save, 400); }
+
+  /* ---------- notes: built for every step ---------- */
+  function grow(ta){ ta.style.height = 'auto'; ta.style.height = Math.max(44, ta.scrollHeight + 2) + 'px'; }
+  items.forEach(function(item){
+    var box = item.querySelector('input[type=checkbox]');
+    var body = item.querySelector('.it-body');
+    var isQ = item.classList.contains('q');
+    var title = item.querySelector('.it-title').textContent.replace(/\s+/g,' ').trim();
+
+    var ta = document.createElement('textarea');
+    ta.rows = 2;
+    ta.setAttribute('data-note', box.id);
+    ta.setAttribute('aria-label', (isQ ? 'Câu trả lời: ' : 'Ghi chú: ') + title);
+    ta.placeholder = isQ ? 'Câu trả lời của chủ đầu tư, ngày hỏi, người trả lời…' : 'Ghi chú…';
+
+    var mirror = document.createElement('div');
+    mirror.className = 'note-print';
+
+    if(!isQ){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'note-btn';
+      btn.textContent = 'Ghi chú';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', function(){
+        var open = ta.hidden;
+        ta.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open){ grow(ta); ta.focus(); }
+      });
+      ta.hidden = true;
+      body.appendChild(btn);
+      item._btn = btn;
+    }
+    body.appendChild(ta);
+    body.appendChild(mirror);
+
+    ta.addEventListener('input', function(){
+      var v = ta.value;
+      if(v.trim()) state.notes[box.id] = v; else delete state.notes[box.id];
+      mirror.textContent = v.trim();
+      grow(ta);
+      saveSoon();
+    });
+    box.addEventListener('change', function(){
+      if(box.checked) state.checked[box.id] = true; else delete state.checked[box.id];
+      render(); save();
+    });
+
+    item._box = box; item._ta = ta; item._mirror = mirror;
+  });
+
+  /* ---------- dates ---------- */
+  function today(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function parseISO(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function dayDiff(iso){ return Math.round((parseISO(iso) - today()) / 86400000); }
+  function countdown(){
+    var toDeadline = dayDiff('2027-01-17');
+    all('.card').forEach(function(card){
+      var d = dayDiff(card.getAttribute('data-date'));
+      var kind = card.getAttribute('data-kind');
+      var out;
+      if(kind === 'open' && d <= 0) out = toDeadline >= 0 ? 'đang nhận hồ sơ' : 'đã đóng';
+      else if(d > 0) out = 'còn ' + d + ' ngày';
+      else if(d === 0) out = 'hôm nay';
+      else out = 'đã qua ' + (-d) + ' ngày';
+      card.querySelector('.card-c').textContent = out;
+    });
+  }
+
+  /* ---------- rendering ---------- */
+  function applies(item){
+    var when = item.getAttribute('data-when');
+    if(!when) return true;
+    var kv = when.split('=');
+    return state.pick[kv[0]] === kv[1];
+  }
+
+  function render(){
+    chips.forEach(function(c){
+      var on = state.pick[c.getAttribute('data-pick')] === c.getAttribute('data-val');
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var total = 0, done = 0;
+    groups.forEach(function(g){
+      var gt = 0, gd = 0;
+      all('.item', g).forEach(function(item){
+        var ok = applies(item);
+        var box = item._box;
+        box.checked = !!state.checked[box.id];
+        item.classList.toggle('na', !ok);
+        var due = item.getAttribute('data-due');
+        item.classList.toggle('late', !!(ok && due && !box.checked && dayDiff(due) < 0));
+        if(ok){ gt++; if(box.checked) gd++; }
+      });
+      g.querySelector('.group-count').textContent = gd + ' / ' + gt;
+      total += gt; done += gd;
+    });
+    elTotal.textContent = total;
+    elDone.textContent = done;
+    elFill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  }
+
+  /* fill the text fields from state: on load, restore and reset only */
+  function fillFields(){
+    items.forEach(function(item){
+      var v = state.notes[item._box.id] || '';
+      item._ta.value = v;
+      item._mirror.textContent = v.trim();
+      if(item._btn){
+        item._ta.hidden = !v;
+        item._btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+      }
+      if(!item._ta.hidden) grow(item._ta);
+    });
+    incH.value = state.income.h != null ? state.income.h : '';
+    incW.value = state.income.w != null ? state.income.w : '';
+    renderIncome();
+  }
+
+  /* ---------- income ---------- */
+  function fmt(n){ return n.toLocaleString('vi-VN', { maximumFractionDigits: 1 }); }
+  function renderIncome(){
+    var h = parseFloat(incH.value), w = parseFloat(incW.value);
+    incResult.className = 'result';
+    if(isNaN(h) || isNaN(w) || h < 0 || w < 0){
+      incResult.textContent = 'Nhập hai con số để xem tổng.';
+      return;
+    }
+    var sum = Math.round((h + w) * 10) / 10;
+    if(sum <= INCOME_CAP){
+      incResult.classList.add('ok');
+      incResult.textContent = 'Tổng ' + fmt(sum) + ' triệu đồng/tháng: không vượt trần 50 triệu (còn cách ' + fmt(Math.round((INCOME_CAP - sum) * 10) / 10) + ' triệu).';
+    } else {
+      incResult.classList.add('bad');
+      incResult.textContent = 'Tổng ' + fmt(sum) + ' triệu đồng/tháng: vượt trần 50 triệu ' + fmt(Math.round((sum - INCOME_CAP) * 10) / 10) + ' triệu.';
+    }
+  }
+  [incH, incW].forEach(function(inp){
+    inp.addEventListener('input', function(){
+      var key = inp === incH ? 'h' : 'w';
+      if(inp.value === '') delete state.income[key]; else state.income[key] = inp.value;
+      renderIncome(); saveSoon();
+    });
+  });
+
+  /* ---------- chips ---------- */
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var k = chip.getAttribute('data-pick'), v = chip.getAttribute('data-val');
+      if(state.pick[k] === v) delete state.pick[k]; else state.pick[k] = v;
+      render(); save();
+    });
+  });
+
+  /* ---------- toolbar ---------- */
+  function onAct(name, fn){
+    all('[data-act="' + name + '"]').forEach(function(b){ b.addEventListener('click', fn); });
+  }
+
+  onAct('print', function(){ window.print(); });
+
+  onAct('reset', function(){
+    if(!window.confirm('Xoá toàn bộ tick, ghi chú và số đã nhập trên trang này?')) return;
+    state = blank();
+    fillFields(); render(); save();
+  });
+
+  onAct('export', function(){
+    clearTimeout(timer); save();
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'ke-hoach-tuan-le-sao-luu.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  });
+
+  var fileInput = $('file-import');
+  onAct('import', function(){ fileInput.value = ''; fileInput.click(); });
+  fileInput.addEventListener('change', function(){
+    var f = fileInput.files && fileInput.files[0];
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var parsed;
+      try{ parsed = JSON.parse(String(reader.result)); }catch(e){ parsed = null; }
+      if(!parsed || typeof parsed !== 'object' || parsed.v !== 1){
+        window.alert('Tệp này không phải bản sao lưu của trang kế hoạch.');
+        return;
+      }
+      if(!window.confirm('Thay toàn bộ dữ liệu hiện tại bằng bản sao lưu này?')) return;
+      state = adopt(parsed);
+      fillFields(); render(); save();
+    };
+    reader.readAsText(f);
+  });
+
+  /* ---------- boot ---------- */
+  var stored = readLocal();
+  if(stored){ state = adopt(stored); }
+  fillFields();
+  render();
+  countdown();
+  if(state.updatedAt) showSaved(true);
+
+  /* another tab of the same page changed the data */
+  window.addEventListener('storage', function(e){
+    if(e.key !== LS || !e.newValue) return;
+    try{ state = adopt(JSON.parse(e.newValue)); }catch(err){ return; }
+    fillFields(); render(); showSaved(true);
+  });
+})();
+</script>
+</body>
+</html>
